@@ -63,6 +63,8 @@ spec:
         proxy-busy-buffers-size: 32k
         ssl-protocols: TLSv1.3 TLSv1.2
         use-forwarded-headers: "true"
+        # CVE-2026-123007 / CVE-2026-123633: nginx 1.27.1 HTTP/2 RCE
+        use-http2: "false"
       metrics:
         enabled: true
         # serviceMonitor:
