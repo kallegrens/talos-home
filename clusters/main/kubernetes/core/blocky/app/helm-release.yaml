@@ -61,10 +61,8 @@ spec:
             value: cloudflare-dns.com
 
     hostsFile:
-      enabled: true
-      sources:
-        - |
-          ${ONECLI_PROXY_IP} onecli-proxy.${DOMAIN_0}
+      enabled: false
+      sources: []
       hostsTTL: 1h
       filterLoopback: false
       loading:

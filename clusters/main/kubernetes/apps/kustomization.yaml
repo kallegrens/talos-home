@@ -6,7 +6,6 @@ resources:
   - kubernetes-dashboard/ks.yaml
   - librespeed/ks.yaml
   - router-external-service/ks.yaml
-  - makemkv/ks.yaml
   - tailscale/ks.yaml
   - influxdb/ks.yaml
   - jellyfin/ks.yaml
@@ -14,7 +13,6 @@ resources:
   - ceevee-webserver/ks.yaml
   - switch-external-service/ks.yaml
   - truenas-external-service/ks.yaml
-  - timetagger/ks.yaml
   - automatic-ripping-machine/ks.yaml
   - actions-runner-controller/ks.yaml
   - actions-runners/ks.yaml
@@ -24,8 +22,6 @@ resources:
   - emhass/ks.yaml
   - evcc/ks.yaml
   - rebalance/ks.yaml
-  - onecli-db/ks.yaml
-  - onecli/ks.yaml
   - vikunja-db/ks.yaml
   - vikunja/ks.yaml
   - audiobookshelf/ks.yaml
