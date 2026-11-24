@@ -1,0 +1,36 @@
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: vikunja-volsync
+  namespace: vikunja
+type: Opaque
+stringData:
+  RESTIC_REPOSITORY: "s3:${BACKBLAZE_ENDPOINT}/${BACKBLAZE_BUCKET_NAME}/vikunja/volsync/vikunja-volsync"
+  RESTIC_PASSWORD: "${RESTIC_ENCRYPTION_KEY}"
+  AWS_ACCESS_KEY_ID: "${BACKBLAZE_KEY_ID}"
+  AWS_SECRET_ACCESS_KEY: "${BACKBLAZE_APPLICATION_KEY}"
+---
+apiVersion: volsync.backube/v1alpha1
+kind: ReplicationSource
+metadata:
+  name: vikunja-volsync
+  namespace: vikunja
+spec:
+  sourcePVC: vikunja
+  trigger:
+    schedule: "50 0 * * *"
+  restic:
+    copyMethod: Snapshot
+    volumeSnapshotClassName: longhorn-snapshot-vsc
+    repository: vikunja-volsync
+    cacheCapacity: 5Gi
+    pruneIntervalDays: 7
+    retain:
+      daily: 5
+      weekly: 3
+      monthly: 2
+    moverSecurityContext:
+      runAsUser: 0
+      runAsGroup: 0
+      fsGroup: 1000

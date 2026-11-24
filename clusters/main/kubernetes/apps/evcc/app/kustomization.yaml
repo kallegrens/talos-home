@@ -11,3 +11,4 @@ configMapGenerator:
 resources:
   - namespace.yaml
   - helm-release.yaml
+  - volsync.yaml

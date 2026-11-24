@@ -6,3 +6,4 @@ resources:
   - emhass-secrets.secret.yaml
   - emhass-config.yaml
   - helm-release.yaml
+  - volsync.yaml

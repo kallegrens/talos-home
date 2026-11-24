@@ -1,0 +1,35 @@
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: emhass-volsync
+  namespace: emhass
+type: Opaque
+stringData:
+  RESTIC_REPOSITORY: "s3:${BACKBLAZE_ENDPOINT}/${BACKBLAZE_BUCKET_NAME}/emhass/volsync/emhass-volsync"
+  RESTIC_PASSWORD: "${RESTIC_ENCRYPTION_KEY}"
+  AWS_ACCESS_KEY_ID: "${BACKBLAZE_KEY_ID}"
+  AWS_SECRET_ACCESS_KEY: "${BACKBLAZE_APPLICATION_KEY}"
+---
+apiVersion: volsync.backube/v1alpha1
+kind: ReplicationSource
+metadata:
+  name: emhass-volsync
+  namespace: emhass
+spec:
+  sourcePVC: emhass
+  trigger:
+    schedule: "10 0 * * *"
+  restic:
+    copyMethod: Snapshot
+    volumeSnapshotClassName: longhorn-snapshot-vsc
+    repository: emhass-volsync
+    cacheCapacity: 2Gi
+    pruneIntervalDays: 7
+    retain:
+      daily: 5
+      weekly: 3
+      monthly: 2
+    moverSecurityContext:
+      runAsUser: 0
+      runAsGroup: 0
