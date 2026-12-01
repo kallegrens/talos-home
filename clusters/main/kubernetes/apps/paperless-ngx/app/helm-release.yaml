@@ -105,7 +105,9 @@ spec:
             dest:
               enabled: false
             src:
-              enabled: true
+              # The new cluster is the writer now; two clusters must not
+              # snapshot the same restic repository (MIGRATION-PLAN 5.3).
+              enabled: false
               cacheCapacity: 30Gi
       consume:
         enabled: false
@@ -118,7 +120,7 @@ spec:
             dest:
               enabled: false
             src:
-              enabled: true
+              enabled: false
               cacheCapacity: 30Gi
 
     cnpg:
