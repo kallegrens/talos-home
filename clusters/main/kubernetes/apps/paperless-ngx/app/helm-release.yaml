@@ -78,9 +78,13 @@ spec:
                 # PAPERLESS_REDIRECT_LOGIN_TO_SSO: false
                 # PAPERLESS_ACCOUNT_SESSION_REMEMBER: true
 
+    workload:
+      main:
+        replicas: 0
+
     ingress:
       main:
-        enabled: true
+        enabled: false
         ingressClassName: external
         integrations:
           nginx:
