@@ -49,6 +49,7 @@ spec:
 
     workload:
       main:
+        replicas: 0
         podSpec:
           containers:
             main:
@@ -77,10 +78,6 @@ spec:
                 # PAPERLESS_DISABLE_REGULAR_LOGIN: false
                 # PAPERLESS_REDIRECT_LOGIN_TO_SSO: false
                 # PAPERLESS_ACCOUNT_SESSION_REMEMBER: true
-
-    workload:
-      main:
-        replicas: 0
 
     ingress:
       main:
