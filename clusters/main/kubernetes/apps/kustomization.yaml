@@ -18,6 +18,7 @@ resources:
   - actions-runners/ks.yaml
   - immich/ks.yaml
   - paperless-ngx/ks.yaml
+  - paperless-ngx-bridge/ks.yaml
   - home-assistant/ks.yaml
   - emhass/ks.yaml
   - evcc/ks.yaml

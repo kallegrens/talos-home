@@ -1,0 +1,30 @@
+---
+# Canary host first: proves TLS, SNI and rollback without touching
+# paperless.lundgrens.net. The wildcard secret already exists in this
+# namespace, so no certificate is issued for the flip.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: paperless-ngx-bridge
+  annotations:
+    nginx.ingress.kubernetes.io/backend-protocol: HTTPS
+    nginx.ingress.kubernetes.io/proxy-ssl-name: canary.${DOMAIN_0}
+    nginx.ingress.kubernetes.io/proxy-ssl-server-name: "on"
+    nginx.ingress.kubernetes.io/proxy-ssl-verify: "on"
+spec:
+  ingressClassName: external
+  tls:
+    - hosts:
+        - canary.${DOMAIN_0}
+      secretName: certificate-issuer-domain-0-wildcard
+  rules:
+    - host: canary.${DOMAIN_0}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: paperless-ngx-bridge
+                port:
+                  name: https

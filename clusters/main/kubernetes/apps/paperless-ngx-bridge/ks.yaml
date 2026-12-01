@@ -1,0 +1,18 @@
+---
+# Exact-host bridge from the old public edge to the new cluster's envoy.
+# This resource is deliberately separate from the paperless-ngx HelmRelease:
+# the bridge must survive the app being suspended or its Ingress being
+# disabled (see MIGRATION-PLAN §5.3).
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: paperless-ngx-bridge
+  namespace: flux-system
+spec:
+  interval: 10m
+  path: clusters/main/kubernetes/apps/paperless-ngx-bridge/app
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: cluster
+  targetNamespace: paperless-ngx
