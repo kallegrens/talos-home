@@ -19,6 +19,9 @@ metadata:
 spec:
   sourcePVC: audiobookshelf-config
   trigger:
+    # Final backup at the freeze. A snapshot from the last schedule is not a
+    # cutover point (Vikunja, 2026-12-02).
+    manual: cutover-20261202T1455
     schedule: "30 0 * * *"
   restic:
     copyMethod: Snapshot
@@ -55,6 +58,7 @@ metadata:
 spec:
   sourcePVC: audiobookshelf-metadata
   trigger:
+    manual: cutover-20261202T1455
     schedule: "40 0 * * *"
   restic:
     copyMethod: Snapshot
