@@ -18,7 +18,6 @@ metadata:
   namespace: vikunja
 spec:
   # The new cluster owns the repository now.
-  # The new cluster owns the repository now.
   paused: true
   sourcePVC: vikunja
   trigger:
