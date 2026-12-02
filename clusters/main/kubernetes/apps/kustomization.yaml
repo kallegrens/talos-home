@@ -19,6 +19,7 @@ resources:
   - immich/ks.yaml
   - paperless-ngx/ks.yaml
   - paperless-ngx-bridge/ks.yaml
+  - ceevee-webserver-bridge/ks.yaml
   - home-assistant/ks.yaml
   - emhass/ks.yaml
   - evcc/ks.yaml

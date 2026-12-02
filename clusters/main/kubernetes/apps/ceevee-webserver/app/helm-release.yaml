@@ -33,7 +33,9 @@ spec:
     TZ: Europe/Stockholm
     ingress:
       main:
-        enabled: true
+        # Cut over to the new cluster 2026-12-02: the exact-host bridge in
+        # ceevee-webserver-bridge owns the hostname now.
+        enabled: false
         ingressClassName: external
         integrations:
           traefik:
