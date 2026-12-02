@@ -17,6 +17,8 @@ metadata:
   name: audiobookshelf-config-volsync
   namespace: audiobookshelf
 spec:
+  # The new cluster owns both repositories now.
+  paused: true
   sourcePVC: audiobookshelf-config
   trigger:
     # Final backup at the freeze. A snapshot from the last schedule is not a
@@ -56,6 +58,7 @@ metadata:
   name: audiobookshelf-metadata-volsync
   namespace: audiobookshelf
 spec:
+  paused: true
   sourcePVC: audiobookshelf-metadata
   trigger:
     manual: cutover-20261202T1455

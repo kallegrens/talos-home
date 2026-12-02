@@ -1,0 +1,17 @@
+---
+# Exact-host bridge from the old public edge to the new cluster's envoy.
+# Deliberately separate from the audiobookshelf HelmRelease so it survives the
+# app being frozen.
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: audiobookshelf-bridge
+  namespace: flux-system
+spec:
+  interval: 10m
+  path: clusters/main/kubernetes/apps/audiobookshelf-bridge/app
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: cluster
+  targetNamespace: audiobookshelf

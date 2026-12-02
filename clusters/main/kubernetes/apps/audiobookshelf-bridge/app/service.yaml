@@ -1,0 +1,13 @@
+---
+# No selector: the EndpointSlice points at the new cluster's envoy-external.
+apiVersion: v1
+kind: Service
+metadata:
+  name: audiobookshelf-bridge
+spec:
+  type: ClusterIP
+  ports:
+    - name: https
+      port: 443
+      targetPort: 443
+      protocol: TCP
