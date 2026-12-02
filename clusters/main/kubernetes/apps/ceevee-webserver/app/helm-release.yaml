@@ -30,6 +30,11 @@ spec:
   uninstall:
     keepHistory: false
   values:
+    # Frozen after the 2026-12-02 cutover; the bridge at .212 now proxies to
+    # the new cluster. Flip back to 1 to roll back.
+    workload:
+      main:
+        replicas: 0
     TZ: Europe/Stockholm
     ingress:
       main:
