@@ -39,6 +39,9 @@ spec:
 
     controllers:
       vikunja:
+        # Frozen after the 2026-12-02 cutover; the bridge at .212 proxies to
+        # the new cluster. Flip back to 1 to roll back.
+        replicas: 0
         containers:
           app:
             image:
@@ -144,6 +147,8 @@ spec:
 
     ingress:
       app:
+        # Cut over to the new cluster 2026-12-02: the bridge owns the hostname.
+        enabled: false
         className: external
         annotations:
           cert-manager.io/cluster-issuer: domain-0-le-prod
