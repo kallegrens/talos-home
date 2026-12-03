@@ -1,0 +1,14 @@
+---
+# No selector: the EndpointSlice below points at the new cluster's
+# envoy-external. The ingress controller resolves it like any other backend.
+apiVersion: v1
+kind: Service
+metadata:
+  name: immich-bridge
+spec:
+  type: ClusterIP
+  ports:
+    - name: https
+      port: 443
+      targetPort: 443
+      protocol: TCP

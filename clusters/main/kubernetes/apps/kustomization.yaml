@@ -22,6 +22,7 @@ resources:
   - ceevee-webserver-bridge/ks.yaml
   - vikunja-bridge/ks.yaml
   - audiobookshelf-bridge/ks.yaml
+  - immich-bridge/ks.yaml
   - home-assistant/ks.yaml
   - emhass/ks.yaml
   - evcc/ks.yaml
