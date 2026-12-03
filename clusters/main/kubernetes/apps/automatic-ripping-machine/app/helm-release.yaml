@@ -205,7 +205,10 @@ spec:
 
     workload:
       main:
-        replicas: 1
+        # Frozen 2026-12-03: the Blu-ray's USB controller (00:14.0) moved to
+        # the new node's VM with the GPU, so this cluster has no /dev/optical.
+        # Flip back to 1 only if the controller is moved back (another outage).
+        replicas: 0
         podSpec:
           initContainers:
             patch-main-py:
