@@ -49,7 +49,10 @@ spec:
 
     ingress:
       main:
-        enabled: true
+        # Cut over 2026-12-03: arm.lundgrens.net now resolves to the new
+        # cluster's internal gateway (.221) via k8s_gateway (.224). The old
+        # edge stays up for the remaining apps, but this Ingress is off.
+        enabled: false
         ingressClassName: internal
         integrations:
           traefik:
