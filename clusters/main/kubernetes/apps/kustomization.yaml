@@ -6,7 +6,6 @@ resources:
   - kubernetes-dashboard/ks.yaml
   - librespeed/ks.yaml
   - router-external-service/ks.yaml
-  - tailscale/ks.yaml
   - influxdb/ks.yaml
   - jellyfin/ks.yaml
   - syncthing/ks.yaml
